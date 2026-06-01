@@ -1,0 +1,310 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#07120d;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* FUNDO */
+
+.background{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    z-index:-2;
+
+    background:
+    radial-gradient(circle at top right, rgba(0,255,120,0.15), transparent 30%),
+    radial-gradient(circle at bottom left, rgba(0,180,255,0.15), transparent 30%),
+    #07120d;
+}
+
+.grid{
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:-1;
+
+    background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+
+    background-size:40px 40px;
+}
+
+/* NAVBAR */
+
+nav{
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+
+    padding:20px 8%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    backdrop-filter:blur(10px);
+
+    background:rgba(0,0,0,0.25);
+
+    z-index:1000;
+}
+
+.logo{
+    font-size:1.3rem;
+    font-weight:bold;
+    color:#4dff9d;
+    letter-spacing:2px;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#4dff9d;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+
+    padding:0 10%;
+}
+
+.hero-content{
+    animation:fadeUp 1.2s ease;
+}
+
+.hero h1{
+    font-size:5rem;
+    line-height:1.1;
+    margin-bottom:25px;
+}
+
+.hero span{
+    color:#4dff9d;
+}
+
+.hero p{
+    max-width:800px;
+    margin:auto;
+
+    color:#b9d8c7;
+
+    line-height:1.8;
+    font-size:1.1rem;
+}
+
+/* BOTÃO */
+
+.btn{
+    margin-top:40px;
+
+    display:inline-block;
+
+    padding:16px 38px;
+
+    border-radius:12px;
+
+    background:#4dff9d;
+
+    color:#07120d;
+
+    font-weight:bold;
+
+    text-decoration:none;
+
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+
+    box-shadow:0 0 25px rgba(77,255,157,0.5);
+}
+
+/* SEÇÕES */
+
+section{
+    padding:120px 10%;
+}
+
+.section-title{
+    font-size:3rem;
+
+    margin-bottom:60px;
+
+    color:#4dff9d;
+
+    text-align:center;
+}
+
+/* SOBRE */
+
+.about{
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:50px;
+
+    align-items:center;
+}
+
+.about-text p{
+    color:#c6d9cf;
+
+    line-height:1.9;
+
+    margin-bottom:20px;
+}
+
+.about-box{
+    height:400px;
+
+    border-radius:25px;
+
+    overflow:hidden;
+}
+
+.about-image{
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    border-radius:25px;
+
+    transition:0.4s;
+}
+
+.about-image:hover{
+    transform:scale(1.03);
+}
+
+/* CARDS */
+
+.cards{
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+    gap:30px;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    border-radius:20px;
+
+    padding:35px;
+
+    transition:0.4s;
+
+    opacity:0;
+
+    transform:translateY(50px);
+}
+
+.card.show{
+    opacity:1;
+
+    transform:translateY(0);
+}
+
+.card:hover{
+    transform:translateY(-10px);
+
+    border-color:#4dff9d;
+
+    box-shadow:0 0 30px rgba(77,255,157,0.15);
+}
+
+.card h3{
+    margin-bottom:20px;
+
+    color:#4dff9d;
+}
+
+.card p{
+    color:#c6d9cf;
+
+    line-height:1.7;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+
+    padding:40px;
+
+    color:#8fb09e;
+
+    border-top:1px solid rgba(255,255,255,0.08);
+}
+
+/* ANIMAÇÃO */
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(60px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* RESPONSIVO */
+
+@media(max-width:900px){
+
+    nav{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .hero h1{
+        font-size:3rem;
+    }
+
+    .about{
+        grid-template-columns:1fr;
+    }
+
+}
